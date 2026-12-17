@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>By Ayman — домашний ресторан</title>
+		<meta name="description" content="By Ayman — домашний ресторан с любовью. Меню, заказ в WhatsApp и приглашения на праздник." />
+		<meta name="theme-color" content="#f6efe6" />
+		<link rel="icon" href="img/logo.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<!-- Навигация -->
+		<nav class="nav">
+			<a href="#top" class="brand">
+				<img src="img/logo.png" alt="" width="34" height="39" />
+				<span>By Ayman</span>
+			</a>
+			<div class="nav-links">
+				<a href="#menu">Меню</a>
+				<a href="#invite">Приглашение</a>
+			</div>
+			<a href="#basket" class="cart-icon" aria-label="Корзина">
+				<span class="cart-label">Корзина</span>
+				<span class="badge" id="count">0</span>
+			</a>
+		</nav>
+
+		<!-- Шапка -->
+		<header class="hero" id="top">
+			<div class="hero-text">
+				<p class="eyebrow">Домашний ресторан</p>
+				<h1>Добро пожаловать<br /><em>в By Ayman</em></h1>
+				<p class="lead">Готовим с любовью, как для своей семьи. Выберите блюда — заказ уйдёт в WhatsApp, а для праздника создайте красивое приглашение для гостей.</p>
+				<div class="hero-buttons">
+					<a href="#menu" class="btn">Смотреть меню</a>
+					<a href="#invite" class="btn btn-ghost">Создать приглашение</a>
+				</div>
+				<p class="tagline">Delicious • Fresh • Perfect</p>
+			</div>
+			<div class="hero-logo">
+				<img src="img/logo.png" alt="By Ayman" width="300" height="344" />
+			</div>
+		</header>
+
+		<!-- Меню -->
+		<section class="section menu" id="menu">
+			<p class="eyebrow">✦ Наше меню ✦</p>
+			<h2>Что приготовить сегодня?</h2>
+
+			<div class="categories" id="categories">
+				<button class="active" onclick="filterMenu('all', this)">Всё</button>
+				<button onclick="filterMenu('hot', this)">Горячее</button>
+				<button onclick="filterMenu('dessert', this)">Десерты</button>
+				<button onclick="filterMenu('drink', this)">Напитки</button>
+			</div>
+
+			<div class="dishes" id="dishes"></div>
+		</section>
+
+		<!-- Корзина -->
+		<section class="basket" id="basket">
+			<p class="eyebrow">✦ Ваш заказ ✦</p>
+			<h2>Корзина</h2>
+
+			<div id="cartItems" class="empty">Корзина пока пуста</div>
+
+			<h3 id="total"></h3>
+
+			<textarea id="note" placeholder="Пожелания к заказу (адрес, время, без лука…)"></textarea>
+
+			<button class="btn btn-wa order-button" onclick="sendOrder()">Оформить заказ в WhatsApp</button>
+		</section>
+
+		<!-- Приглашение -->
+		<section class="section invite" id="invite">
+			<p class="eyebrow">✦ Для праздника ✦</p>
+			<h2>Создайте приглашение</h2>
+			<p class="hint">Заполните поля — открытка справа обновляется сразу, именно так её увидит гость. Потом отправьте в WhatsApp или скопируйте ссылку.</p>
+
+			<div class="invite-wrap">
+				<div class="editor">
+					<label for="type">Повод</label>
+					<select id="type">
+						<option>Приглашение</option>
+						<option>Свадьба</option>
+						<option>День рождения</option>
+						<option>Той</option>
+						<option>Юбилей</option>
+						<option>Вечеринка</option>
+						<option>Ужин</option>
+					</select>
+
+					<label for="guest">Кого приглашаем</label>
+					<input id="guest" placeholder="Дорогая Айгерим" />
+
+					<label for="title">Название события</label>
+					<input id="title" placeholder="День рождения Айман" />
+
+					<div class="row">
+						<div>
+							<label for="date">Дата</label>
+							<input id="date" type="date" />
+						</div>
+						<div>
+							<label for="time">Время</label>
+							<input id="time" type="time" value="18:00" />
+						</div>
+					</div>
+
+					<label for="place">Место</label>
+					<input id="place" placeholder="Ресторан By Ayman, ул. Абая 10" />
+
+					<label for="msg">Текст приглашения</label>
+					<textarea id="msg" placeholder="Будем рады видеть вас в этот особенный день!"></textarea>
+
+					<div class="row">
+						<div>
+							<label for="host">От кого</label>
+							<input id="host" placeholder="Айман" />
+						</div>
+						<div>
+							<label for="guestPhone">Телефон гостя</label>
+							<input id="guestPhone" type="tel" placeholder="+7 777 123 45 67" />
+						</div>
+					</div>
+
+					<label for="hostPhone">Ваш телефон (для ответа гостя)</label>
+					<input id="hostPhone" type="tel" placeholder="+7 701 000 00 00" />
+
+					<div class="btns">
+						<button class="btn btn-wa" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
+						<button class="btn btn-ghost" onclick="copyLink()">Скопировать ссылку</button>
+					</div>
+				</div>
+
+				<div class="card" id="card">
+					<img class="card-logo" src="img/logo.png" alt="" />
+					<div class="type" id="cType"></div>
+					<div class="guest" id="cGuest"></div>
+					<div class="title" id="cTitle"></div>
+					<div class="divider">✦ ✦ ✦</div>
+					<div class="info">
+						<b>Когда</b><span id="cWhen"></span>
+						<b>Где</b><span id="cPlace"></span>
+					</div>
+					<div class="msg" id="cMsg"></div>
+					<div class="countdown" id="countdown"></div>
+					<div class="host" id="cHost"></div>
+					<div class="rsvp">
+						<button class="btn btn-wa" onclick="answer(true)">Я приду ✓</button>
+						<button class="btn btn-ghost" onclick="answer(false)">Не смогу</button>
+					</div>
+					<a class="card-site" href="./">By Ayman · домашний ресторан</a>
+				</div>
+			</div>
+		</section>
+
+		<footer>
+			<img src="img/logo.png" alt="" width="48" height="55" />
+			<p>By Ayman · Delicious • Fresh • Perfect</p>
+			<p class="small">Заказ: <a href="https://wa.me/77753750286" target="_blank" rel="noopener">WhatsApp</a></p>
+		</footer>
+
+		<div class="toast" id="toast"></div>
+
+		<script>
+			const $ = (id) => document.getElementById(id)
+
+			/* ================= МЕНЮ И КОРЗИНА ================= */
+
+			// [название, картинка, категория, цена в ₸ (0 — цена не показывается)]
+			const foods = [
+				['Манты', 'manty.jpg', 'hot', 0],
+				['Лагман', 'lagman.jpg', 'hot', 0],
+				['Рам-дон', 'ramdon.jpg', 'hot', 0],
+				['Рис с курицей', 'rice.jpg', 'hot', 0],
+				['Рожки с подливой', 'pasta.jpg', 'hot', 0],
+				['Хлеб', 'bread.jpg', 'hot', 0],
+				['Блины', 'blini.jpg', 'dessert', 0],
+				['Белый торт', 'cake.jpg', 'dessert', 0],
+				['Кола', 'cola.jpg', 'drink', 0],
+				['Чай', 'tea.jpg', 'drink', 0],
+				['Кофе', 'coffee.jpg', 'drink', 0],
+			]
+
+			const ORDER_PHONE = '77753750286'
+			const cart = {}
+			const money = (n) => n.toLocaleString('ru-RU') + ' ₸'
+
+			function filterMenu(category, button) {
+				let result = ''
+
+				foods.forEach((food, i) => {
+					if (category === 'all' || food[2] === category) {
+						result += `
+            <div class="dish">
+                <div class="dish-img"><img src="img/${food[1]}" alt="${food[0]}" loading="lazy"
+                onerror="this.style.display='none'"></div>
+                <h3>${food[0]}</h3>
+                <p>${food[3] ? '1 порция · ' + money(food[3]) : '1 порция'}</p>
+                <button class="btn" onclick="addFood(${i})">+ В корзину</button>
+            </div>`
+					}
+				})
+
+				$('dishes').innerHTML = result
+
+				if (button) {
+					document.querySelectorAll('#categories button').forEach((b) => b.classList.remove('active'))
+					button.classList.add('active')
+				}
+			}
+
+			function addFood(i) {
+				cart[i] = (cart[i] || 0) + 1
+				updateCart()
+				pulse()
+				toast(foods[i][0] + ' — в корзине')
+			}
+
+			function removeFood(i) {
+				cart[i]--
+				if (cart[i] <= 0) delete cart[i]
+				updateCart()
+			}
+
+			function updateCart() {
+				let result = ''
+				let count = 0
+				let total = 0
+
+				for (let i in cart) {
+					count += cart[i]
+					total += foods[i][3] * cart[i]
+
+					result += `
+        <div class="cart-row">
+            <span class="name">${foods[i][0]}</span>
+            <div class="qty">
+                <button onclick="removeFood(${i})" aria-label="Убрать">−</button>
+                <span>${cart[i]}</span>
+                <button onclick="addFood(${i})" aria-label="Добавить">+</button>
+            </div>
+        </div>`
+				}
+
+				const items = $('cartItems')
+				items.innerHTML = result || 'Корзина пока пуста'
+				items.classList.toggle('empty', !result)
+
+				$('count').textContent = count
+				$('total').textContent = total ? 'Итого: ' + money(total) : ''
+			}
+
+			function pulse() {
+				const icon = document.querySelector('.cart-icon')
+				icon.classList.remove('pulse')
+				void icon.offsetWidth
+				icon.classList.add('pulse')
+			}
+
+			function sendOrder() {
+				if (!Object.keys(cart).length) return toast('Сначала выберите блюда')
+
+				let message = 'Новый заказ By Ayman\n\n'
+				for (let i in cart) message += foods[i][0] + ' × ' + cart[i] + '\n'
+
+				const total = $('total').textContent
+				if (total) message += '\n' + total + '\n'
+
+				const note = $('note').value.trim()
+				if (note) message += '\nПожелания: ' + note
+
+				window.open('https://wa.me/' + ORDER_PHONE + '?text=' + encodeURIComponent(message), '_blank')
+			}
+
+			/* ================= ПРИГЛАШЕНИЕ ================= */
+
+			const fields = ['type', 'guest', 'title', 'date', 'time', 'place', 'msg', 'host', 'hostPhone', 'guestPhone']
+			const params = new URLSearchParams(location.search)
+			const guestMode = params.has('title')
+
+			const defaults = {
+				guest: 'Дорогой гость',
+				title: 'Название события',
+				place: 'Место проведения',
+				msg: 'Будем рады видеть вас в этот особенный день!',
+			}
+
+			// Значения: у гостя — из ссылки, у хозяйки — из формы
+			function data() {
+				const d = {}
+				fields.forEach((f) => (d[f] = guestMode ? params.get(f) || '' : $(f).value.trim()))
+				return d
+			}
+
+			function formatWhen(d) {
+				if (!d.date) return 'Дата не указана'
+				const date = new Date(d.date + 'T00:00')
+				const text = date.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+				return text + (d.time ? ' в ' + d.time : '')
+			}
+
+			function render() {
+				const d = data()
+				$('cType').textContent = d.type || 'Приглашение'
+				$('cGuest').textContent = d.guest || defaults.guest
+				$('cTitle').textContent = d.title || defaults.title
+				$('cWhen').textContent = formatWhen(d)
+				$('cPlace').textContent = d.place || defaults.place
+				$('cMsg').textContent = d.msg || defaults.msg
+				$('cHost').textContent = d.host ? 'С любовью, ' + d.host : ''
+				if (guestMode) document.title = (d.title || 'Приглашение') + ' — By Ayman'
+				renderCountdown(d)
+			}
+
+			function renderCountdown(d) {
+				const box = $('countdown')
+				if (!d.date) return (box.innerHTML = '')
+				const diff = new Date(d.date + 'T' + (d.time || '00:00')) - new Date()
+				if (diff <= 0) return (box.innerHTML = '')
+				const parts = [
+					[Math.floor(diff / 864e5), 'дней'],
+					[Math.floor((diff / 36e5) % 24), 'часов'],
+					[Math.floor((diff / 6e4) % 60), 'минут'],
+				]
+				box.innerHTML = parts.map(([n, l]) => `<div><span>${n}</span><small>${l}</small></div>`).join('')
+			}
+
+			function link() {
+				const d = data()
+				const p = new URLSearchParams()
+				fields.forEach((f) => d[f] && f !== 'guestPhone' && p.set(f, d[f]))
+				return location.origin + location.pathname + '?' + p.toString()
+			}
+
+			function inviteText() {
+				const d = data()
+				let t = `${d.guest || defaults.guest}!\n\n`
+				t += `Приглашаем вас: ${d.title || defaults.title}\n`
+				t += `📅 ${formatWhen(d)}\n`
+				t += `📍 ${d.place || defaults.place}\n\n`
+				t += (d.msg || defaults.msg) + '\n'
+				if (d.host) t += `\n${d.host}`
+				if (location.protocol.startsWith('http')) t += `\n\nПриглашение: ${link()}`
+				return t
+			}
+
+			const digits = (s) => (s || '').replace(/\D/g, '')
+
+			function sendWhatsApp() {
+				if (!$('title').value.trim()) {
+					$('title').focus()
+					return toast('Укажите название события')
+				}
+				window.open('https://wa.me/' + digits($('guestPhone').value) + '?text=' + encodeURIComponent(inviteText()), '_blank')
+			}
+
+			function copyLink() {
+				if (!location.protocol.startsWith('http')) return toast('Ссылка работает, когда сайт загружен в интернет')
+				if (!$('title').value.trim()) {
+					$('title').focus()
+					return toast('Укажите название события')
+				}
+				navigator.clipboard.writeText(link()).then(
+					() => toast('Ссылка скопирована'),
+					() => prompt('Скопируйте ссылку:', link()),
+				)
+			}
+
+			function answer(yes) {
+				const d = data()
+				const text = yes
+					? `Здравствуйте! Спасибо за приглашение на «${d.title}». Я обязательно приду! 🎉`
+					: `Здравствуйте! Спасибо за приглашение на «${d.title}». К сожалению, не смогу прийти.`
+				window.open('https://wa.me/' + digits(d.hostPhone) + '?text=' + encodeURIComponent(text), '_blank')
+			}
+
+			/* ================= ОБЩЕЕ ================= */
+
+			let toastTimer
+			function toast(text) {
+				$('toast').textContent = text
+				$('toast').classList.add('show')
+				clearTimeout(toastTimer)
+				toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200)
+			}
+
+			if (guestMode) {
+				// Гость открыл ссылку-приглашение: показываем только открытку
+				document.body.classList.add('guest-mode')
+			} else {
+				fields.forEach((f) => $(f).addEventListener('input', render))
+				filterMenu('all')
+			}
+			render()
+			setInterval(render, 60000)
+		</script>
+	</body>
+</html>
