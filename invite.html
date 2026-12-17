@@ -2,13 +2,333 @@
 <html lang="ru">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Приглашение — By Ayman</title>
-		<script>
-			// Конструктор приглашений теперь на главной странице. Старые ссылки продолжают работать.
-			location.replace('index.html' + (location.search || '#invite'))
-		</script>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Приглашение</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;600&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--bg: #f6efe6;
+				--card: #fffaf3;
+				--ink: #3b2f2a;
+				--muted: #8a7a70;
+				--accent: #b8865b;
+				--line: #e5d6c4;
+			}
+			* { box-sizing: border-box; }
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font-family: 'Montserrat', sans-serif;
+				min-height: 100vh;
+			}
+			.wrap {
+				max-width: 1000px;
+				margin: 0 auto;
+				padding: 32px 16px;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				gap: 40px;
+				align-items: start;
+			}
+			@media (max-width: 760px) {
+				.wrap { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
+				.card { position: relative !important; top: 0 !important; }
+			}
+			.topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--muted); text-decoration: none; font-size: 13px; }
+			.topbar img { width: 44px; height: 50px; object-fit: cover; border-radius: 22px 22px 6px 6px; }
+			h1 {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: 36px;
+				margin: 0 0 8px;
+			}
+			.hint { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+			label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+			input, textarea, select {
+				width: 100%;
+				padding: 12px;
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				background: #fff;
+				font: inherit;
+				color: inherit;
+			}
+			textarea { resize: vertical; min-height: 80px; }
+			.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+			.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+			.btns button { flex: 1 1 auto; white-space: nowrap; }
+			button {
+				border: 0;
+				border-radius: 999px;
+				padding: 13px 22px;
+				font: inherit;
+				font-weight: 600;
+				cursor: pointer;
+				background: var(--accent);
+				color: #fff;
+				transition: transform 0.15s, box-shadow 0.15s;
+			}
+			button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(80, 50, 30, 0.15); }
+			input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184, 134, 91, 0.15); }
+			button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+			button.wa { background: #25d366; }
+
+			/* Карточка приглашения */
+			.card {
+				background: var(--card);
+				border-radius: 260px 260px 20px 20px;
+				padding: 40px 28px 44px;
+				text-align: center;
+				box-shadow: 0 20px 50px rgba(80, 50, 30, 0.12);
+				border: 1px solid var(--line);
+				position: sticky;
+				top: 24px;
+			}
+			.card::before {
+				content: '';
+				position: absolute;
+				inset: 12px;
+				border: 1px solid var(--line);
+				border-radius: 250px 250px 14px 14px;
+				pointer-events: none;
+			}
+			.card .logo { width: 120px; height: 138px; object-fit: cover; object-position: top; border-radius: 60px 60px 8px 8px; margin: 8px auto 16px; display: block; }
+			.card .type {
+				letter-spacing: 4px;
+				text-transform: uppercase;
+				font-size: 12px;
+				color: var(--accent);
+			}
+			.card .guest {
+				font-family: 'Cormorant Garamond', serif;
+				font-style: italic;
+				font-size: 22px;
+				margin: 18px 0 6px;
+			}
+			.card .title {
+				font-family: 'Cormorant Garamond', serif;
+				font-size: clamp(30px, 8vw, 42px);
+				font-weight: 700;
+				line-height: 1.1;
+				margin: 8px 0 18px;
+				overflow-wrap: anywhere;
+			}
+			.card .divider { color: var(--accent); margin: 14px 0; }
+			.card .info { font-size: 15px; line-height: 1.8; }
+			.card .info b { display: block; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-top: 10px; }
+			.card .msg { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; margin-top: 18px; white-space: pre-line; overflow-wrap: anywhere; }
+			.card .host { margin-top: 18px; font-size: 14px; color: var(--muted); }
+			.countdown { display: flex; justify-content: center; gap: 14px; margin-top: 22px; }
+			.countdown div { min-width: 56px; }
+			.countdown span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; }
+			.countdown small { font-size: 11px; color: var(--muted); }
+			.rsvp { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+
+			/* Режим гостя */
+			body.guest-mode .wrap { grid-template-columns: minmax(0, 1fr); max-width: 500px; min-height: 100vh; align-content: center; }
+			body.guest-mode .editor { display: none; }
+			body:not(.guest-mode) .rsvp { display: none; }
+
+			.toast {
+				position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+				background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px;
+				font-size: 14px; opacity: 0; transition: opacity 0.3s; pointer-events: none;
+			}
+			.toast.show { opacity: 1; }
+		</style>
 	</head>
 	<body>
-		<a href="index.html#invite">Перейти к приглашению</a>
+		<div class="wrap">
+			<section class="editor">
+				<a class="topbar" href="index.html"><img src="img/logo.png" alt="By Ayman" />← На главную By Ayman</a>
+				<h1>Создать приглашение</h1>
+				<p class="hint">Заполните поля — открытка обновляется сразу, так её увидит гость. Потом отправьте в WhatsApp или скопируйте ссылку.</p>
+
+				<label>Повод</label>
+				<select id="type">
+					<option>Приглашение</option>
+					<option>Свадьба</option>
+					<option>День рождения</option>
+					<option>Той</option>
+					<option>Юбилей</option>
+					<option>Вечеринка</option>
+					<option>Ужин</option>
+				</select>
+
+				<label>Кого приглашаем</label>
+				<input id="guest" placeholder="Дорогая Айгерим" />
+
+				<label>Название события</label>
+				<input id="title" placeholder="День рождения Айман" />
+
+				<div class="row">
+					<div>
+						<label>Дата</label>
+						<input id="date" type="date" />
+					</div>
+					<div>
+						<label>Время</label>
+						<input id="time" type="time" value="18:00" />
+					</div>
+				</div>
+
+				<label>Место</label>
+				<input id="place" placeholder="Ресторан By Ayman, ул. Абая 10" />
+
+				<label>Текст приглашения</label>
+				<textarea id="msg" placeholder="Будем рады видеть вас в этот особенный день!"></textarea>
+
+				<div class="row">
+					<div>
+						<label>От кого</label>
+						<input id="host" placeholder="Айман" />
+					</div>
+					<div>
+						<label>Телефон гостя</label>
+						<input id="guestPhone" placeholder="+7 777 123 45 67" />
+					</div>
+				</div>
+
+				<label>Ваш телефон (для ответа гостя)</label>
+				<input id="hostPhone" placeholder="+7 701 000 00 00" />
+
+				<div class="btns">
+					<button class="wa" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
+					<button class="ghost" onclick="copyLink()">Скопировать ссылку</button>
+				</div>
+			</section>
+
+			<section class="card" id="card">
+				<img class="logo" src="img/logo.png" alt="" onerror="this.remove()" />
+				<div class="type" id="cType"></div>
+				<div class="guest" id="cGuest"></div>
+				<div class="title" id="cTitle"></div>
+				<div class="divider">✦ ✦ ✦</div>
+				<div class="info">
+					<b>Когда</b><span id="cWhen"></span>
+					<b>Где</b><span id="cPlace"></span>
+				</div>
+				<div class="msg" id="cMsg"></div>
+				<div class="countdown" id="countdown"></div>
+				<div class="host" id="cHost"></div>
+				<div class="rsvp">
+					<button class="wa" onclick="answer(true)">Я приду ✓</button>
+					<button class="ghost" onclick="answer(false)">Не смогу</button>
+				</div>
+			</section>
+		</div>
+		<div class="toast" id="toast"></div>
+
+		<script>
+			const fields = ['type', 'guest', 'title', 'date', 'time', 'place', 'msg', 'host', 'hostPhone', 'guestPhone']
+			const $ = (id) => document.getElementById(id)
+			const params = new URLSearchParams(location.search)
+			const guestMode = params.has('title')
+
+			const defaults = {
+				guest: 'Дорогой гость',
+				title: 'Название события',
+				place: 'Место проведения',
+				msg: 'Будем рады видеть вас в этот особенный день!',
+			}
+
+			// Значения: в режиме гостя — из ссылки, иначе — из формы
+			function data() {
+				const d = {}
+				fields.forEach((f) => (d[f] = guestMode ? params.get(f) || '' : $(f).value.trim()))
+				return d
+			}
+
+			function formatWhen(d) {
+				if (!d.date) return 'Дата не указана'
+				const date = new Date(d.date + 'T00:00')
+				const text = date.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+				return text + (d.time ? ' в ' + d.time : '')
+			}
+
+			function render() {
+				const d = data()
+				$('cType').textContent = d.type
+				$('cGuest').textContent = d.guest || defaults.guest
+				$('cTitle').textContent = d.title || defaults.title
+				$('cWhen').textContent = formatWhen(d)
+				$('cPlace').textContent = d.place || defaults.place
+				$('cMsg').textContent = d.msg || defaults.msg
+				$('cHost').textContent = d.host ? 'С любовью, ' + d.host : ''
+				document.title = (d.title || 'Приглашение')
+				renderCountdown(d)
+			}
+
+			function renderCountdown(d) {
+				const box = $('countdown')
+				if (!d.date) return (box.innerHTML = '')
+				let diff = new Date(d.date + 'T' + (d.time || '00:00')) - new Date()
+				if (diff <= 0) return (box.innerHTML = '')
+				const parts = [
+					[Math.floor(diff / 864e5), 'дней'],
+					[Math.floor((diff / 36e5) % 24), 'часов'],
+					[Math.floor((diff / 6e4) % 60), 'минут'],
+				]
+				box.innerHTML = parts.map(([n, l]) => `<div><span>${n}</span><small>${l}</small></div>`).join('')
+			}
+
+			function link() {
+				const d = data()
+				const p = new URLSearchParams()
+				fields.forEach((f) => d[f] && f !== 'guestPhone' && p.set(f, d[f]))
+				return location.origin + location.pathname + '?' + p.toString()
+			}
+
+			function inviteText() {
+				const d = data()
+				let t = `${d.guest || defaults.guest}!\n\n`
+				t += `Приглашаем вас: ${d.title || defaults.title}\n`
+				t += `📅 ${formatWhen(d)}\n`
+				t += `📍 ${d.place || defaults.place}\n\n`
+				t += (d.msg || defaults.msg) + '\n'
+				if (d.host) t += `\n${d.host}`
+				if (location.protocol.startsWith('http')) t += `\n\nПриглашение: ${link()}`
+				return t
+			}
+
+			const digits = (s) => (s || '').replace(/\D/g, '')
+
+			function sendWhatsApp() {
+				if (!$('title').value.trim()) return toast('Укажите название события')
+				window.open('https://wa.me/' + digits($('guestPhone').value) + '?text=' + encodeURIComponent(inviteText()))
+			}
+
+			function copyLink() {
+				if (!location.protocol.startsWith('http')) {
+					return toast('Ссылка работает, когда сайт загружен в интернет')
+				}
+				navigator.clipboard.writeText(link()).then(() => toast('Ссылка скопирована'))
+			}
+
+			function answer(yes) {
+				const d = data()
+				const text = yes
+					? `Здравствуйте! Спасибо за приглашение на «${d.title}». Я обязательно приду! 🎉`
+					: `Здравствуйте! Спасибо за приглашение на «${d.title}». К сожалению, не смогу прийти.`
+				window.open('https://wa.me/' + digits(d.hostPhone) + '?text=' + encodeURIComponent(text))
+			}
+
+			function toast(text) {
+				$('toast').textContent = text
+				$('toast').classList.add('show')
+				setTimeout(() => $('toast').classList.remove('show'), 2200)
+			}
+
+			if (guestMode) {
+				document.body.classList.add('guest-mode')
+			} else {
+				fields.forEach((f) => $(f).addEventListener('input', render))
+			}
+			render()
+			setInterval(render, 60000)
+		</script>
 	</body>
 </html>

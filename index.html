@@ -4,468 +4,139 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>By Ayman — домашний ресторан</title>
-		<meta name="description" content="Домашняя кухня By Ayman: манты, лагман, торты и выпечка. Закажите в WhatsApp или создайте приглашение на праздник." />
-		<meta name="theme-color" content="#f6efe6" />
-
-		<!-- Превью ссылки в WhatsApp, Telegram, Instagram -->
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="By Ayman" />
-		<meta property="og:title" content="By Ayman — домашний ресторан" />
-		<meta property="og:description" content="Домашняя кухня с любовью. Меню, заказ в WhatsApp и приглашения на праздник." />
-		<meta property="og:url" content="https://xanterx98.github.io/by-ayman/" />
-		<meta property="og:image" content="https://xanterx98.github.io/by-ayman/img/og.jpg" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:locale" content="ru_RU" />
-		<meta name="twitter:card" content="summary_large_image" />
-
-		<link rel="icon" href="img/icon.png" />
-		<link rel="apple-touch-icon" href="img/icon.png" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 		<link rel="stylesheet" href="css/style.css" />
 	</head>
 	<body>
-		<!-- Навигация -->
-		<nav class="nav">
-			<a href="#top" class="brand">
-				<img src="img/logo-sm.jpg" alt="" width="34" height="39" />
-				<span>By Ayman</span>
+		<header class="hero">
+			<a href="./" class="logo">
+				<img src="img/logo.png" alt="By Ayman" width="300" height="344" />
 			</a>
-			<div class="nav-links">
-				<a href="#menu" data-t="nav_menu">Меню</a>
-				<a href="#delivery" class="nav-delivery" data-t="nav_delivery">Доставка</a>
-				<a href="#invite" data-t="nav_invite">Приглашение</a>
-			</div>
-			<button class="lang" id="langBtn" onclick="toggleLang()" aria-label="Тіл / Язык">ҚАЗ</button>
-			<a href="#basket" class="cart-icon" aria-label="Корзина">
-				<span class="cart-label" data-t="cart">Корзина</span>
-				<span class="badge" id="count">0</span>
-			</a>
-		</nav>
-
-		<!-- Шапка -->
-		<header class="hero" id="top">
-			<div class="hero-text">
-				<p class="eyebrow" data-t="home_eyebrow">Домашний ресторан</p>
-				<h1><span data-t="h1_a">Добро пожаловать</span><br /><em data-t="h1_b">в By Ayman</em></h1>
-				<p class="lead" data-t="lead">Готовим с любовью, как для своей семьи. Выберите блюда — заказ уйдёт в WhatsApp, а для праздника создайте красивое приглашение для гостей.</p>
-				<div class="hero-buttons">
-					<a href="#menu" class="btn" data-t="btn_menu">Смотреть меню</a>
-					<a href="#invite" class="btn btn-ghost" data-t="btn_invite">Создать приглашение</a>
-				</div>
-				<p class="tagline">Delicious • Fresh • Perfect</p>
-			</div>
-			<div class="hero-logo">
-				<img src="img/logo.jpg" alt="By Ayman" width="320" height="367" fetchpriority="high" />
-			</div>
+			<h1>Добро пожаловать!</h1>
+			<p class="lead">Домашний ресторан с любовью.</p>
+			<a href="#menu" class="menu-button">Смотреть меню ↓</a>
 		</header>
 
-		<!-- Меню -->
-		<section class="section menu" id="menu">
-			<p class="eyebrow" data-t="menu_eyebrow">✦ Наше меню ✦</p>
-			<h2 data-t="menu_h2">Что приготовить сегодня?</h2>
+		<button class="cart-icon" onclick="document.getElementById('basket').scrollIntoView()">
+			🛒 Корзина <span class="badge" id="count">0</span>
+		</button>
+
+		<section class="menu" id="menu">
+			<h2>Наше меню</h2>
 
 			<div class="categories" id="categories">
-				<button data-cat="all" class="active" onclick="filterMenu('all')" data-t="cat_all">Всё</button>
-				<button data-cat="hot" onclick="filterMenu('hot')" data-t="cat_hot">Горячее</button>
-				<button data-cat="dessert" onclick="filterMenu('dessert')" data-t="cat_dessert">Десерты</button>
-				<button data-cat="drink" onclick="filterMenu('drink')" data-t="cat_drink">Напитки</button>
+				<button class="active" onclick="filterMenu('all', this)">Всё</button>
+				<button onclick="filterMenu('hot', this)">Горячее</button>
+				<button onclick="filterMenu('dessert', this)">Десерты</button>
+				<button onclick="filterMenu('drink', this)">Напитки</button>
 			</div>
 
 			<div class="dishes" id="dishes"></div>
 		</section>
 
-		<!-- Корзина -->
 		<section class="basket" id="basket">
-			<p class="eyebrow" data-t="basket_eyebrow">✦ Ваш заказ ✦</p>
-			<h2 data-t="basket_h2">Корзина</h2>
+			<h2>Ваша корзина</h2>
 
-			<div id="cartItems" class="empty"></div>
+			<div id="cartItems" class="empty">Корзина пока пуста</div>
 
 			<h3 id="total"></h3>
 
-			<textarea id="note" data-tp="note_ph" placeholder="Пожелания к заказу (адрес, время, без лука…)"></textarea>
+			<textarea id="note" placeholder="Пожелания к заказу"></textarea>
 
-			<button class="btn btn-wa order-button" onclick="sendOrder()" data-t="order_btn">Оформить заказ в WhatsApp</button>
+			<button class="order-button" onclick="sendOrder()">Оформить заказ в WhatsApp</button>
 		</section>
 
-		<!-- Доставка и контакты -->
-		<section class="section delivery" id="delivery">
-			<p class="eyebrow" data-t="del_eyebrow">✦ Как заказать ✦</p>
-			<h2 data-t="del_h2">Доставка и контакты</h2>
-
-			<div class="info-grid">
-				<div class="info-card">
-					<div class="info-icon">🕙</div>
-					<h3 data-t="del_hours_t">Часы работы</h3>
-					<p data-t="del_hours">Ежедневно с 10:00 до 22:00. Заказы в WhatsApp принимаем в любое время — ответим, как только сможем.</p>
-				</div>
-				<div class="info-card">
-					<div class="info-icon">🚗</div>
-					<h3 data-t="del_city_t">Доставка</h3>
-					<p data-t="del_city">Привезём по городу. Стоимость зависит от района — подскажем в WhatsApp при подтверждении заказа.</p>
-				</div>
-				<div class="info-card">
-					<div class="info-icon">🛍️</div>
-					<h3 data-t="del_pickup_t">Самовывоз</h3>
-					<p data-t="del_pickup">Можно забрать заказ самим — адрес и время пришлём в WhatsApp.</p>
-				</div>
-				<div class="info-card">
-					<div class="info-icon">🎉</div>
-					<h3 data-t="del_toi_t">На праздник и той</h3>
-					<p data-t="del_toi">Манты, торты и угощения на большую компанию. Пожалуйста, предупредите за 1–2 дня.</p>
-				</div>
-			</div>
-
-			<div class="contact-buttons">
-				<a class="btn btn-wa" href="https://wa.me/77753750286" target="_blank" rel="noopener" data-t="btn_write">Написать в WhatsApp</a>
-				<a class="btn btn-ghost" href="tel:+77753750286" data-t="btn_call">Позвонить</a>
-			</div>
-		</section>
-
-		<!-- Приглашение -->
-		<section class="section invite" id="invite">
-			<p class="eyebrow" data-t="inv_eyebrow">✦ Для праздника ✦</p>
-			<h2 data-t="inv_h2">Создайте приглашение</h2>
-			<p class="hint" data-t="inv_hint">Заполните поля — открытка обновляется сразу, именно так её увидит гость. Потом отправьте в WhatsApp или скопируйте ссылку.</p>
-
-			<div class="invite-wrap">
-				<div class="editor">
-					<label for="type" data-t="l_type">Повод</label>
-					<select id="type"></select>
-
-					<label for="guest" data-t="l_guest">Кого приглашаем</label>
-					<input id="guest" data-tp="ph_guest" placeholder="Дорогая Айгерим" />
-
-					<label for="title" data-t="l_title">Название события</label>
-					<input id="title" data-tp="ph_title" placeholder="День рождения Айман" />
-
-					<div class="row">
-						<div>
-							<label for="date" data-t="l_date">Дата</label>
-							<input id="date" type="date" />
-						</div>
-						<div>
-							<label for="time" data-t="l_time">Время</label>
-							<input id="time" type="time" value="18:00" />
-						</div>
-					</div>
-
-					<label for="place" data-t="l_place">Место</label>
-					<input id="place" data-tp="ph_place" placeholder="Ресторан By Ayman" />
-
-					<label for="msg" data-t="l_msg">Текст приглашения</label>
-					<textarea id="msg" data-tp="ph_msg" placeholder="Будем рады видеть вас в этот особенный день!"></textarea>
-
-					<div class="row">
-						<div>
-							<label for="host" data-t="l_host">От кого</label>
-							<input id="host" data-tp="ph_host" placeholder="Айман" />
-						</div>
-						<div>
-							<label for="guestPhone" data-t="l_guestPhone">Телефон гостя</label>
-							<input id="guestPhone" type="tel" placeholder="+7 777 123 45 67" />
-						</div>
-					</div>
-
-					<label for="hostPhone" data-t="l_hostPhone">Ваш телефон (для ответа гостя)</label>
-					<input id="hostPhone" type="tel" placeholder="+7 701 000 00 00" />
-
-					<div class="btns">
-						<button class="btn btn-wa" onclick="sendWhatsApp()" data-t="send_wa">Отправить в WhatsApp</button>
-						<button class="btn btn-ghost" onclick="copyLink()" data-t="copy_link">Скопировать ссылку</button>
-					</div>
-				</div>
-
-				<div class="card" id="card">
-					<img class="card-logo" src="img/logo.jpg" alt="" />
-					<div class="type" id="cType"></div>
-					<div class="guest" id="cGuest"></div>
-					<div class="title" id="cTitle"></div>
-					<div class="divider">✦ ✦ ✦</div>
-					<div class="info">
-						<b data-t="when">Когда</b><span id="cWhen"></span>
-						<b data-t="where">Где</b><span id="cPlace"></span>
-					</div>
-					<div class="msg" id="cMsg"></div>
-					<div class="countdown" id="countdown"></div>
-					<div class="host" id="cHost"></div>
-					<div class="rsvp">
-						<button class="btn btn-wa" onclick="answer(true)" data-t="yes">Я приду ✓</button>
-						<button class="btn btn-ghost" onclick="answer(false)" data-t="no">Не смогу</button>
-					</div>
-					<a class="card-site" href="./" data-t="site_sign">By Ayman · домашний ресторан</a>
-				</div>
-			</div>
-		</section>
-
-		<footer>
-			<img src="img/logo-sm.jpg" alt="" width="48" height="55" loading="lazy" />
-			<p>By Ayman · Delicious • Fresh • Perfect</p>
-			<p class="small"><a href="https://wa.me/77753750286" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+77753750286">+7 775 375 02 86</a></p>
-		</footer>
-
-		<!-- Нижняя полоса заказа (на телефоне) -->
-		<a href="#basket" class="order-bar" id="orderBar"></a>
-
-		<div class="toast" id="toast"></div>
+		<footer>By Ayman · Delicious • Fresh • Perfect</footer>
 
 		<script>
-			const $ = (id) => document.getElementById(id)
-			const ORDER_PHONE = '77753750286'
-
-			/* ================= МЕНЮ =================
-			   Чтобы поменять цену — исправьте price.
-			   Чтобы блюдо показывалось как «Сегодня нет» — поставьте available: false.
-			   Метка «Хит» — hit: true. */
+			// [название, картинка, категория, цена в ₸ (0 — цена не показывается)]
 			const foods = [
-				{ id: 'manty', img: 'manty.jpg', cat: 'hot', price: 2500, hit: true, available: true,
-					ru: ['Манты', '5 шт', 'Сочные, с рубленой говядиной и луком, на пару'],
-					kk: ['Манты', '5 дана', 'Шырынды, туралған сиыр еті мен пиязбен, буға пісірілген'] },
-				{ id: 'lagman', img: 'lagman.jpg', cat: 'hot', price: 2200, hit: true, available: true,
-					ru: ['Лагман', '1 порция', 'Тянутая лапша, говядина и овощи в густом соусе'],
-					kk: ['Лағман', '1 порция', 'Созба кеспе, сиыр еті мен көкөністер қою тұздықта'] },
-				{ id: 'ramdon', img: 'ramdon.jpg', cat: 'hot', price: 2500, available: true,
-					ru: ['Рам-дон', '1 порция', 'Корейская лапша с говядиной в насыщенном соусе'],
-					kk: ['Рам-дон', '1 порция', 'Сиыр еті қосылған корей кеспесі, қою тұздықта'] },
-				{ id: 'rice', img: 'rice.jpg', cat: 'hot', price: 2000, available: true,
-					ru: ['Рис с курицей', '1 порция', 'Рассыпчатый рис с нежной курицей'],
-					kk: ['Тауық етімен күріш', '1 порция', 'Үгілмелі күріш пен жұмсақ тауық еті'] },
-				{ id: 'pasta', img: 'pasta.jpg', cat: 'hot', price: 1800, available: true,
-					ru: ['Рожки с подливой', '1 порция', 'Макароны с мясной подливой — как дома'],
-					kk: ['Тұздықты макарон', '1 порция', 'Етті тұздығы бар макарон — үйдегідей'] },
-				{ id: 'bread', img: 'bread.jpg', cat: 'hot', price: 300, available: true,
-					ru: ['Хлеб', '1 шт', 'Домашний, свежий, только из печи'],
-					kk: ['Нан', '1 дана', 'Үйде пісірілген, жаңа піскен'] },
-				{ id: 'blini', img: 'blini.jpg', cat: 'dessert', price: 1200, available: true,
-					ru: ['Блины', '5 шт', 'Тонкие, со сметаной или вареньем'],
-					kk: ['Құймақ', '5 дана', 'Жұқа, қаймақпен немесе тосаппен'] },
-				{ id: 'cake', img: 'cake.jpg', cat: 'dessert', price: 1200, available: true,
-					ru: ['Белый торт', '1 кусок', 'Нежный бисквит с белым кремом'],
-					kk: ['Ақ торт', '1 кесек', 'Ақ кремді жұмсақ бисквит'] },
-				{ id: 'cola', img: 'cola.jpg', cat: 'drink', price: 500, available: true,
-					ru: ['Кола', '0,5 л', 'Холодная'],
-					kk: ['Кола', '0,5 л', 'Салқын'] },
-				{ id: 'tea', img: 'tea.jpg', cat: 'drink', price: 300, available: true,
-					ru: ['Чай', '1 чашка', 'Чёрный, с молоком по желанию'],
-					kk: ['Шай', '1 кесе', 'Қара шай, қаласаңыз сүтпен'] },
-				{ id: 'coffee', img: 'coffee.jpg', cat: 'drink', price: 600, available: true,
-					ru: ['Кофе', '1 чашка', 'Свежесваренный'],
-					kk: ['Кофе', '1 кесе', 'Жаңа демделген'] },
+				['Манты', 'manty.jpg', 'hot', 0],
+				['Лагман', 'lagman.jpg', 'hot', 0],
+				['Рам-дон', 'ramdon.jpg', 'hot', 0],
+				['Рис с курицей', 'rice.jpg', 'hot', 0],
+				['Рожки с подливой', 'pasta.jpg', 'hot', 0],
+				['Хлеб', 'bread.jpg', 'hot', 0],
+				['Блины', 'blini.jpg', 'dessert', 0],
+				['Белый торт', 'cake.jpg', 'dessert', 0],
+				['Кола', 'cola.jpg', 'drink', 0],
+				['Чай', 'tea.jpg', 'drink', 0],
+				['Кофе', 'coffee.jpg', 'drink', 0],
 			]
 
-			const INVITE_TYPES = ['invite', 'wedding', 'birthday', 'toi', 'jubilee', 'party', 'dinner']
+			const cart = {}
 
-			/* ================= ТЕКСТЫ: РУССКИЙ / ҚАЗАҚША ================= */
-			const T = {
-				ru: {
-					site_title: 'By Ayman — домашний ресторан',
-					nav_menu: 'Меню', nav_delivery: 'Доставка', nav_invite: 'Приглашение', cart: 'Корзина',
-					home_eyebrow: 'Домашний ресторан', h1_a: 'Добро пожаловать', h1_b: 'в By Ayman',
-					lead: 'Готовим с любовью, как для своей семьи. Выберите блюда — заказ уйдёт в WhatsApp, а для праздника создайте красивое приглашение для гостей.',
-					btn_menu: 'Смотреть меню', btn_invite: 'Создать приглашение',
-					menu_eyebrow: '✦ Наше меню ✦', menu_h2: 'Что приготовить сегодня?',
-					cat_all: 'Всё', cat_hot: 'Горячее', cat_dessert: 'Десерты', cat_drink: 'Напитки',
-					add: '+ В корзину', unavailable: 'Сегодня нет', hit: 'Хит',
-					basket_eyebrow: '✦ Ваш заказ ✦', basket_h2: 'Корзина', empty: 'Корзина пока пуста',
-					total: 'Итого', note_ph: 'Пожелания к заказу (адрес, время, без лука…)', order_btn: 'Оформить заказ в WhatsApp',
-					order_bar: (n, sum) => `Оформить заказ · ${n} шт · ${sum}`,
-					order_head: 'Новый заказ By Ayman', order_note: 'Пожелания',
-					del_eyebrow: '✦ Как заказать ✦', del_h2: 'Доставка и контакты',
-					del_hours_t: 'Часы работы', del_hours: 'Ежедневно с 10:00 до 22:00. Заказы в WhatsApp принимаем в любое время — ответим, как только сможем.',
-					del_city_t: 'Доставка', del_city: 'Привезём по городу. Стоимость зависит от района — подскажем в WhatsApp при подтверждении заказа.',
-					del_pickup_t: 'Самовывоз', del_pickup: 'Можно забрать заказ самим — адрес и время пришлём в WhatsApp.',
-					del_toi_t: 'На праздник и той', del_toi: 'Манты, торты и угощения на большую компанию. Пожалуйста, предупредите за 1–2 дня.',
-					btn_write: 'Написать в WhatsApp', btn_call: 'Позвонить',
-					inv_eyebrow: '✦ Для праздника ✦', inv_h2: 'Создайте приглашение',
-					inv_hint: 'Заполните поля — открытка обновляется сразу, именно так её увидит гость. Потом отправьте в WhatsApp или скопируйте ссылку.',
-					l_type: 'Повод', l_guest: 'Кого приглашаем', l_title: 'Название события', l_date: 'Дата', l_time: 'Время',
-					l_place: 'Место', l_msg: 'Текст приглашения', l_host: 'От кого', l_guestPhone: 'Телефон гостя',
-					l_hostPhone: 'Ваш телефон (для ответа гостя)',
-					ph_guest: 'Дорогая Айгерим', ph_title: 'День рождения Айман', ph_place: 'Ресторан By Ayman',
-					ph_msg: 'Будем рады видеть вас в этот особенный день!', ph_host: 'Айман',
-					send_wa: 'Отправить в WhatsApp', copy_link: 'Скопировать ссылку',
-					when: 'Когда', where: 'Где', yes: 'Я приду ✓', no: 'Не смогу', site_sign: 'By Ayman · домашний ресторан',
-					types: { invite: 'Приглашение', wedding: 'Свадьба', birthday: 'День рождения', toi: 'Той', jubilee: 'Юбилей', party: 'Вечеринка', dinner: 'Ужин' },
-					def_guest: 'Дорогой гость', def_title: 'Название события', def_place: 'Место проведения',
-					def_msg: 'Будем рады видеть вас в этот особенный день!',
-					no_date: 'Дата не указана', at: (t) => ' в ' + t, with_love: 'С любовью, ',
-					days: 'дней', hours: 'часов', mins: 'минут',
-					invite_line: 'Приглашаем вас', invite_link: 'Приглашение',
-					ans_yes: (t) => `Здравствуйте! Спасибо за приглашение на «${t}». Я обязательно приду! 🎉`,
-					ans_no: (t) => `Здравствуйте! Спасибо за приглашение на «${t}». К сожалению, не смогу прийти.`,
-					toast_added: (n) => n + ' — в корзине', toast_choose: 'Сначала выберите блюда',
-					toast_title: 'Укажите название события', toast_copied: 'Ссылка скопирована',
-					toast_offline: 'Ссылка работает, когда сайт загружен в интернет', prompt_copy: 'Скопируйте ссылку:',
-					lang_btn: 'ҚАЗ'
-				},
-				kk: {
-					site_title: 'By Ayman — үй мейрамханасы',
-					nav_menu: 'Мәзір', nav_delivery: 'Жеткізу', nav_invite: 'Шақыру', cart: 'Себет',
-					home_eyebrow: 'Үй мейрамханасы', h1_a: 'Қош келдіңіз', h1_b: 'By Ayman-ға',
-					lead: 'Өз отбасымызға арнағандай, сүйіспеншілікпен дайындаймыз. Тағамдарды таңдаңыз — тапсырыс WhatsApp-қа жіберіледі, ал мерекеге қонақтарыңызға әдемі шақыру жасаңыз.',
-					btn_menu: 'Мәзірді көру', btn_invite: 'Шақыру жасау',
-					menu_eyebrow: '✦ Біздің мәзір ✦', menu_h2: 'Бүгін не дайындайық?',
-					cat_all: 'Барлығы', cat_hot: 'Ыстық тағамдар', cat_dessert: 'Десерттер', cat_drink: 'Сусындар',
-					add: '+ Себетке', unavailable: 'Бүгін жоқ', hit: 'Хит',
-					basket_eyebrow: '✦ Сіздің тапсырысыңыз ✦', basket_h2: 'Себет', empty: 'Себет әзірге бос',
-					total: 'Жиыны', note_ph: 'Тапсырысқа тілектер (мекенжай, уақыт, пиязсыз…)', order_btn: 'WhatsApp арқылы тапсырыс беру',
-					order_bar: (n, sum) => `Тапсырыс беру · ${n} дана · ${sum}`,
-					order_head: 'By Ayman жаңа тапсырыс', order_note: 'Тілектер',
-					del_eyebrow: '✦ Қалай тапсырыс беруге болады ✦', del_h2: 'Жеткізу және байланыс',
-					del_hours_t: 'Жұмыс уақыты', del_hours: 'Күн сайын 10:00-ден 22:00-ге дейін. WhatsApp-қа тапсырысты кез келген уақытта жаза беріңіз — мүмкіндігінше тез жауап береміз.',
-					del_city_t: 'Жеткізу', del_city: 'Қала бойынша жеткіземіз. Бағасы ауданға байланысты — тапсырысты растағанда WhatsApp-та айтамыз.',
-					del_pickup_t: 'Өзіңіз алып кету', del_pickup: 'Тапсырысты өзіңіз алып кетуге болады — мекенжай мен уақытты WhatsApp-қа жібереміз.',
-					del_toi_t: 'Мереке мен тойға', del_toi: 'Үлкен дастарқанға манты, торт және тағамдар. 1–2 күн бұрын ескертіңіз.',
-					btn_write: 'WhatsApp-қа жазу', btn_call: 'Қоңырау шалу',
-					inv_eyebrow: '✦ Мерекеге ✦', inv_h2: 'Шақыру жасаңыз',
-					inv_hint: 'Өрістерді толтырыңыз — ашықхат бірден жаңарады, қонақ оны дәл осылай көреді. Содан кейін WhatsApp-қа жіберіңіз немесе сілтемені көшіріңіз.',
-					l_type: 'Мереке түрі', l_guest: 'Кімді шақырамыз', l_title: 'Іс-шара атауы', l_date: 'Күні', l_time: 'Уақыты',
-					l_place: 'Орны', l_msg: 'Шақыру мәтіні', l_host: 'Кімнен', l_guestPhone: 'Қонақтың телефоны',
-					l_hostPhone: 'Сіздің телефоныңыз (қонақ жауап беруі үшін)',
-					ph_guest: 'Құрметті Айгерім', ph_title: 'Айманның туған күні', ph_place: 'By Ayman мейрамханасы',
-					ph_msg: 'Сізді осы ерекше күнімізде көруге қуаныштымыз!', ph_host: 'Айман',
-					send_wa: 'WhatsApp-қа жіберу', copy_link: 'Сілтемені көшіру',
-					when: 'Қашан', where: 'Қайда', yes: 'Келемін ✓', no: 'Келе алмаймын', site_sign: 'By Ayman · үй мейрамханасы',
-					types: { invite: 'Шақыру', wedding: 'Үйлену тойы', birthday: 'Туған күн', toi: 'Той', jubilee: 'Мерейтой', party: 'Кеш', dinner: 'Кешкі ас' },
-					def_guest: 'Құрметті қонақ', def_title: 'Іс-шара атауы', def_place: 'Өтетін орны',
-					def_msg: 'Сізді осы ерекше күнімізде көруге қуаныштымыз!',
-					no_date: 'Күні көрсетілмеген', at: (t) => ', сағат ' + t, with_love: 'Құрметпен, ',
-					days: 'күн', hours: 'сағат', mins: 'минут',
-					invite_line: 'Сізді шақырамыз', invite_link: 'Шақыру',
-					ans_yes: (t) => `Сәлеметсіз бе! «${t}» шақыруыңызға рахмет. Міндетті түрде келемін! 🎉`,
-					ans_no: (t) => `Сәлеметсіз бе! «${t}» шақыруыңызға рахмет. Өкінішке қарай, келе алмаймын.`,
-					toast_added: (n) => n + ' себетке қосылды', toast_choose: 'Алдымен тағам таңдаңыз',
-					toast_title: 'Іс-шара атауын жазыңыз', toast_copied: 'Сілтеме көшірілді',
-					toast_offline: 'Сілтеме сайт интернетте болғанда жұмыс істейді', prompt_copy: 'Сілтемені көшіріңіз:',
-					lang_btn: 'РУС'
-				},
-			}
-
-			const params = new URLSearchParams(location.search)
-			const guestMode = params.has('title')
-			let lang = params.get('lang') || localStorage.getItem('byayman-lang') || 'ru'
-			if (!T[lang]) lang = 'ru'
-			const t = (key) => T[lang][key]
-
-			function applyLang() {
-				document.documentElement.lang = lang === 'kk' ? 'kk' : 'ru'
-				document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)))
-				document.querySelectorAll('[data-tp]').forEach((el) => (el.placeholder = t(el.dataset.tp)))
-				$('langBtn').textContent = t('lang_btn')
-				if (!guestMode) document.title = t('site_title')
-
-				const select = $('type')
-				const current = select.value || 'invite'
-				select.innerHTML = INVITE_TYPES.map((k) => `<option value="${k}">${T[lang].types[k]}</option>`).join('')
-				select.value = current
-			}
-
-			function toggleLang() {
-				lang = lang === 'ru' ? 'kk' : 'ru'
-				localStorage.setItem('byayman-lang', lang)
-				applyLang()
-				filterMenu(currentCat)
-				updateCart()
-				render()
-			}
-
-			/* ================= МЕНЮ И КОРЗИНА ================= */
 			const money = (n) => n.toLocaleString('ru-RU') + ' ₸'
-			const byId = (id) => foods.find((f) => f.id === id)
-			const nameOf = (f) => f[lang][0]
-			let currentCat = 'all'
 
-			// Корзина сохраняется в браузере, чтобы не пропадала при обновлении страницы
-			let cart = {}
-			try {
-				const saved = JSON.parse(localStorage.getItem('byayman-cart') || '{}')
-				for (const id in saved) if (byId(id) && byId(id).available && saved[id] > 0) cart[id] = saved[id]
-			} catch (e) {}
+			function filterMenu(category, button) {
+				let result = ''
 
-			const saveCart = () => localStorage.setItem('byayman-cart', JSON.stringify(cart))
-
-			function filterMenu(category) {
-				currentCat = category
-				$('dishes').innerHTML = foods
-					.filter((f) => category === 'all' || f.cat === category)
-					.map((f) => {
-						const [name, unit, desc] = f[lang]
-						return `
-            <div class="dish${f.available ? '' : ' off'}">
-                <div class="dish-img">
-                    <img src="img/${f.img}" alt="${name}" loading="lazy" onerror="this.style.display='none'">
-                    ${f.hit && f.available ? `<span class="tag">${t('hit')}</span>` : ''}
-                    ${f.available ? '' : `<span class="tag tag-off">${t('unavailable')}</span>`}
-                </div>
-                <h3>${name}</h3>
-                <p class="desc">${desc}</p>
-                <div class="price"><b>${money(f.price)}</b><span>${unit}</span></div>
-                <button class="btn" onclick="addFood('${f.id}')" ${f.available ? '' : 'disabled'}>
-                    ${f.available ? t('add') : t('unavailable')}
-                </button>
+				foods.forEach((food, i) => {
+					if (category === 'all' || food[2] === category) {
+						result += `
+            <div class="dish">
+                <img src="img/${food[1]}" alt="${food[0]}" loading="lazy"
+                onerror="this.style.display='none'">
+                <h3>${food[0]}</h3>
+                <p>${food[3] ? '1 порция · ' + money(food[3]) : '1 порция'}</p>
+                <button onclick="addFood(${i})">+ В корзину</button>
             </div>`
-					})
-					.join('')
+					}
+				})
 
-				document.querySelectorAll('#categories button').forEach((b) => b.classList.toggle('active', b.dataset.cat === category))
+				document.getElementById('dishes').innerHTML = result
+
+				if (button) {
+					document.querySelectorAll('#categories button').forEach((b) => b.classList.remove('active'))
+					button.classList.add('active')
+				}
 			}
 
-			function addFood(id) {
-				cart[id] = (cart[id] || 0) + 1
+			function addFood(i) {
+				cart[i] = (cart[i] || 0) + 1
 				updateCart()
 				pulse()
-				toast(t('toast_added')(nameOf(byId(id))))
 			}
 
-			function removeFood(id) {
-				cart[id]--
-				if (cart[id] <= 0) delete cart[id]
-				updateCart()
-			}
+			function removeFood(i) {
+				cart[i]--
 
-			function cartSummary() {
-				let count = 0
-				let total = 0
-				for (const id in cart) {
-					count += cart[id]
-					total += byId(id).price * cart[id]
+				if (cart[i] <= 0) {
+					delete cart[i]
 				}
-				return { count, total }
+
+				updateCart()
 			}
 
 			function updateCart() {
-				const rows = Object.keys(cart).map((id) => {
-					const f = byId(id)
-					return `
+				let result = ''
+				let count = 0
+				let total = 0
+
+				for (let i in cart) {
+					count += cart[i]
+					total += foods[i][3] * cart[i]
+
+					result += `
         <div class="cart-row">
-            <div>
-                <div class="name">${nameOf(f)}</div>
-                <div class="row-price">${money(f.price)} × ${cart[id]} = <b>${money(f.price * cart[id])}</b></div>
-            </div>
+            <span class="name">${foods[i][0]}</span>
             <div class="qty">
-                <button onclick="removeFood('${id}')" aria-label="−">−</button>
-                <span>${cart[id]}</span>
-                <button onclick="addFood('${id}')" aria-label="+">+</button>
+                <button onclick="removeFood(${i})">−</button>
+                <span>${cart[i]}</span>
+                <button onclick="addFood(${i})">+</button>
             </div>
         </div>`
-				})
+				}
 
-				const { count, total } = cartSummary()
-				const items = $('cartItems')
-				items.innerHTML = rows.join('') || t('empty')
-				items.classList.toggle('empty', !rows.length)
+				const items = document.getElementById('cartItems')
+				items.innerHTML = result || 'Корзина пока пуста'
+				items.classList.toggle('empty', !result)
 
-				$('count').textContent = count
-				$('total').textContent = total ? t('total') + ': ' + money(total) : ''
-				$('orderBar').textContent = count ? t('order_bar')(count, money(total)) : ''
-				$('orderBar').classList.toggle('has-items', count > 0)
-				saveCart()
+				document.getElementById('count').textContent = count
+				document.getElementById('total').textContent = total ? 'Итого: ' + money(total) : ''
 			}
 
 			function pulse() {
@@ -476,149 +147,30 @@
 			}
 
 			function sendOrder() {
-				if (!Object.keys(cart).length) return toast(t('toast_choose'))
-
-				let message = t('order_head') + '\n\n'
-				for (const id in cart) {
-					const f = byId(id)
-					message += `${nameOf(f)} × ${cart[id]} = ${money(f.price * cart[id])}\n`
+				if (!Object.keys(cart).length) {
+					alert('Сначала выберите блюда')
+					return
 				}
 
-				message += '\n' + t('total') + ': ' + money(cartSummary().total) + '\n'
+				let message = 'Новый заказ By Ayman\n\n'
 
-				const note = $('note').value.trim()
-				if (note) message += '\n' + t('order_note') + ': ' + note
+				for (let i in cart) {
+					message += foods[i][0] + ' × ' + cart[i] + '\n'
+				}
 
-				window.open('https://wa.me/' + ORDER_PHONE + '?text=' + encodeURIComponent(message), '_blank')
-			}
+				const total = document.getElementById('total').textContent
+				if (total) message += '\n' + total + '\n'
 
-			// Нижняя полоса заказа прячется, когда корзина уже на экране
-			if ('IntersectionObserver' in window) {
-				new IntersectionObserver(([e]) => $('orderBar').classList.toggle('hidden', e.isIntersecting)).observe($('basket'))
-			}
+				const note = document.getElementById('note').value.trim()
+				if (note) message += '\nПожелания: ' + note
 
-			/* ================= ПРИГЛАШЕНИЕ ================= */
-			const fields = ['type', 'guest', 'title', 'date', 'time', 'place', 'msg', 'host', 'hostPhone', 'guestPhone']
-
-			// Значения: у гостя — из ссылки, у хозяйки — из формы
-			function data() {
-				const d = {}
-				fields.forEach((f) => (d[f] = guestMode ? params.get(f) || '' : $(f).value.trim()))
-				return d
-			}
-
-			// Повод: ключ (wedding) переводится; старые ссылки с русским текстом показываются как есть
-			const typeLabel = (type) => T[lang].types[type] || type || T[lang].types.invite
-
-			// Не все телефоны знают казахский формат даты, поэтому пишем его сами
-			const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан']
-			const KK_DAYS = ['жексенбі', 'дүйсенбі', 'сейсенбі', 'сәрсенбі', 'бейсенбі', 'жұма', 'сенбі']
-
-			function formatWhen(d) {
-				if (!d.date) return t('no_date')
-				const date = new Date(d.date + 'T00:00')
-				const text =
-					lang === 'kk'
-						? `${date.getFullYear()} жылғы ${date.getDate()} ${KK_MONTHS[date.getMonth()]}, ${KK_DAYS[date.getDay()]}`
-						: date.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
-				return text + (d.time ? t('at')(d.time) : '')
-			}
-
-			function render() {
-				const d = data()
-				$('cType').textContent = typeLabel(d.type)
-				$('cGuest').textContent = d.guest || t('def_guest')
-				$('cTitle').textContent = d.title || t('def_title')
-				$('cWhen').textContent = formatWhen(d)
-				$('cPlace').textContent = d.place || t('def_place')
-				$('cMsg').textContent = d.msg || t('def_msg')
-				$('cHost').textContent = d.host ? t('with_love') + d.host : ''
-				if (guestMode) document.title = (d.title || t('invite_link')) + ' — By Ayman'
-				renderCountdown(d)
-			}
-
-			function renderCountdown(d) {
-				const box = $('countdown')
-				if (!d.date) return (box.innerHTML = '')
-				const diff = new Date(d.date + 'T' + (d.time || '00:00')) - new Date()
-				if (diff <= 0) return (box.innerHTML = '')
-				const parts = [
-					[Math.floor(diff / 864e5), t('days')],
-					[Math.floor((diff / 36e5) % 24), t('hours')],
-					[Math.floor((diff / 6e4) % 60), t('mins')],
-				]
-				box.innerHTML = parts.map(([n, l]) => `<div><span>${n}</span><small>${l}</small></div>`).join('')
-			}
-
-			function link() {
-				const d = data()
-				const p = new URLSearchParams()
-				fields.forEach((f) => d[f] && f !== 'guestPhone' && p.set(f, d[f]))
-				if (lang !== 'ru') p.set('lang', lang)
-				return location.origin + location.pathname + '?' + p.toString()
-			}
-
-			function inviteText() {
-				const d = data()
-				let s = `${d.guest || t('def_guest')}!\n\n`
-				s += `${t('invite_line')}: ${d.title || t('def_title')}\n`
-				s += `📅 ${formatWhen(d)}\n`
-				s += `📍 ${d.place || t('def_place')}\n\n`
-				s += (d.msg || t('def_msg')) + '\n'
-				if (d.host) s += `\n${d.host}`
-				if (location.protocol.startsWith('http')) s += `\n\n${t('invite_link')}: ${link()}`
-				return s
-			}
-
-			const digits = (s) => (s || '').replace(/\D/g, '')
-
-			function needTitle() {
-				if ($('title').value.trim()) return false
-				$('title').focus()
-				toast(t('toast_title'))
-				return true
-			}
-
-			function sendWhatsApp() {
-				if (needTitle()) return
-				window.open('https://wa.me/' + digits($('guestPhone').value) + '?text=' + encodeURIComponent(inviteText()), '_blank')
-			}
-
-			function copyLink() {
-				if (!location.protocol.startsWith('http')) return toast(t('toast_offline'))
-				if (needTitle()) return
-				navigator.clipboard.writeText(link()).then(
-					() => toast(t('toast_copied')),
-					() => prompt(t('prompt_copy'), link()),
+				window.open(
+					'https://wa.me/77753750286?text=' + encodeURIComponent(message),
+					'_blank',
 				)
 			}
 
-			function answer(yes) {
-				const d = data()
-				const text = yes ? t('ans_yes')(d.title) : t('ans_no')(d.title)
-				window.open('https://wa.me/' + digits(d.hostPhone) + '?text=' + encodeURIComponent(text), '_blank')
-			}
-
-			/* ================= ОБЩЕЕ ================= */
-			let toastTimer
-			function toast(text) {
-				$('toast').textContent = text
-				$('toast').classList.add('show')
-				clearTimeout(toastTimer)
-				toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200)
-			}
-
-			applyLang()
-			if (guestMode) {
-				// Гость открыл ссылку-приглашение: показываем только открытку
-				document.body.classList.add('guest-mode')
-			} else {
-				fields.forEach((f) => $(f).addEventListener('input', render))
-				filterMenu('all')
-				updateCart()
-			}
-			render()
-			setInterval(render, 60000)
+			filterMenu('all')
 		</script>
 	</body>
 </html>
